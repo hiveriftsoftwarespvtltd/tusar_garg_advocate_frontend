@@ -1,5 +1,6 @@
 import axios from 'axios';
-import { API_BASE_URL, getApiBaseUrl } from './config';
+import { API_BASE_URL } from './config';
+import { resolveApiBaseUrl } from './resolveBaseUrl';
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -11,7 +12,7 @@ export const apiClient = axios.create({
 
 // Automatically resolve baseURL per environment and attach Authorization Bearer token
 apiClient.interceptors.request.use((config) => {
-  config.baseURL = getApiBaseUrl();
+  config.baseURL = resolveApiBaseUrl();
   if (typeof window !== 'undefined') {
     let token = localStorage.getItem('adminToken');
     if (!token) {
