@@ -1,9 +1,8 @@
 import axios from 'axios';
-import { API_BASE_URL } from './config';
 import { resolveApiBaseUrl } from './resolveBaseUrl';
 
 export const apiClient = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: resolveApiBaseUrl(),
   headers: {
     'Content-Type': 'application/json',
   },

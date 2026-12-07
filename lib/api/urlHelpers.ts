@@ -4,11 +4,23 @@ const LOCAL_BACKEND_PORT = process.env.NEXT_PUBLIC_LOCAL_API_PORT || '3001';
 export function normalizeApiUrl(url: string): string {
   return url
     .trim()
+    .replace(/^['"]+|['"]+$/g, '')
+    .trim()
     .replace(
       /^http:\/\/api\.advocateonrecordtushargarg\.com/i,
       'https://api.advocateonrecordtushargarg.com',
     )
     .replace(/\/+$/, '');
+}
+
+function isValidHttpUrl(value?: string): boolean {
+  if (!value) return false;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
 }
 
 export function isLocalHostname(hostname: string): boolean {
@@ -33,35 +45,54 @@ export function isLocalHostname(hostname: string): boolean {
 
 /**
  * Resolves the active backend API base URL for local dev vs production server.
+ * On the server (SSR / `next build`), always guarantees a valid absolute http(s) URL
+ * so Axios / fetch never throws `ERR_INVALID_URL`.
  */
 export function resolveEnvironmentApiUrl(fallbackProdUrl?: string): string {
-  const envApiUrl = process.env.NEXT_PUBLIC_API_URL;
-  if (envApiUrl && envApiUrl.trim().length > 0) {
-    return normalizeApiUrl(envApiUrl);
-  }
-
-  const prodUrl =
-    fallbackProdUrl && fallbackProdUrl.trim().length > 0
-      ? normalizeApiUrl(fallbackProdUrl)
-      : PRODUCTION_API_URL;
+  const normalizedEnv = process.env.NEXT_PUBLIC_API_URL
+    ? normalizeApiUrl(process.env.NEXT_PUBLIC_API_URL)
+    : '';
+  const normalizedFallback = fallbackProdUrl ? normalizeApiUrl(fallbackProdUrl) : '';
+  const safeProdUrl = isValidHttpUrl(normalizedFallback)
+    ? normalizedFallback
+    : PRODUCTION_API_URL;
 
   if (typeof window !== 'undefined') {
+    if (isValidHttpUrl(normalizedEnv) || normalizedEnv.startsWith('/')) {
+      return normalizedEnv;
+    }
+
     const hostname = window.location.hostname;
     if (isLocalHostname(hostname)) {
       const targetHost = hostname === '::1' || hostname === '[::1]' ? 'localhost' : hostname;
       return `http://${targetHost}:${LOCAL_BACKEND_PORT}/api`;
     }
-    return prodUrl;
+
+    if (normalizedFallback.startsWith('/')) {
+      return normalizedFallback;
+    }
+    return safeProdUrl;
   }
 
-  const internalApiUrl = process.env.INTERNAL_API_URL;
-  if (internalApiUrl && internalApiUrl.trim().length > 0) {
-    return normalizeApiUrl(internalApiUrl);
+  // Server-side (SSR & `next build`): only accept valid absolute http(s) URLs
+  const normalizedInternal = process.env.INTERNAL_API_URL
+    ? normalizeApiUrl(process.env.INTERNAL_API_URL)
+    : '';
+  if (isValidHttpUrl(normalizedInternal)) {
+    return normalizedInternal;
+  }
+
+  if (isValidHttpUrl(normalizedEnv)) {
+    return normalizedEnv;
   }
 
   if (process.env.NODE_ENV !== 'production') {
     return `http://localhost:${LOCAL_BACKEND_PORT}/api`;
   }
 
-  return prodUrl;
+  if (isValidHttpUrl(normalizedFallback)) {
+    return normalizedFallback;
+  }
+
+  return PRODUCTION_API_URL;
 }
