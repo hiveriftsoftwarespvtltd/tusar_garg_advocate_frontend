@@ -29,6 +29,7 @@ import {
   FileCheck2
 } from "lucide-react";
 import FaqAccordion from "./FaqAccordion";
+import DynamicFaqSection from "../../../components/DynamicFaqSection";
 import { fetchApi } from "../../../../lib/api/client";
 
 export default function CourtTemplate({ data: initialData }: { data: any }) {
@@ -1004,6 +1005,14 @@ export default function CourtTemplate({ data: initialData }: { data: any }) {
           </div>
         </div>
       </section>
+
+      {/* State-Specific & Shared Admin-Managed Court Profile FAQs */}
+      <DynamicFaqSection
+        placement="COURT_PROFILE"
+        targetSlug={stateSlug}
+        variant="court-profile"
+        topicTitle={court.name}
+      />
 
     </main>
   );

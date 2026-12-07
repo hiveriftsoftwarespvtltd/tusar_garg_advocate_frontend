@@ -24,7 +24,8 @@ import {
   Globe,
   UserCheck,
   ShieldAlert,
-  ShieldCheck
+  ShieldCheck,
+  HelpCircle
 } from "lucide-react";
 
 function getPersistentAdminUser() {
@@ -111,6 +112,7 @@ export default function AdminDashboardLayout({ children }: { children: React.Rea
     { name: "Manage Articles", href: "/admin/dashboard/articles", icon: FileText, key: "articles" },
     { name: "Manage Podcasts", href: "/admin/dashboard/podcasts", icon: Radio, key: "podcasts" },
     { name: "Manage Testimonials", href: "/admin/dashboard/testimonials", icon: MessageSquareQuote, key: "testimonials" },
+    { name: "Manage FAQs", href: "/admin/dashboard/faqs", icon: HelpCircle, key: "faqs" },
     { name: "Manage Tribunals", href: "/admin/dashboard/tribunals", icon: Landmark, key: "tribunals" },
     { name: "Manage Visited Forums", href: "/admin/dashboard/visited-courts", icon: Landmark, key: "visited-courts" },
     { name: "Manage Jobs", href: "/admin/dashboard/jobs", icon: Briefcase, key: "jobs" },

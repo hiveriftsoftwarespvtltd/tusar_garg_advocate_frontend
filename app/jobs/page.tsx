@@ -5,6 +5,7 @@ import FeaturedOpenings from "./components/FeaturedOpenings";
 import LatestNotifications from "./components/LatestNotifications";
 import JobHighlights from "./components/JobHighlights";
 import InfoBanner from "./components/InfoBanner";
+import DynamicFaqSection from "../components/DynamicFaqSection";
 
 export const metadata: Metadata = {
   title: "Legal Jobs, Judicial Clerkships & Law Internships | Advocate Tushar Garg",
@@ -50,6 +51,9 @@ export default function JobsPage() {
 
       {/* 5. Bottom Info Banner */}
       <InfoBanner />
+
+      {/* 6. Dynamic Legal Jobs & Internships FAQs */}
+      <DynamicFaqSection placement="JOBS" variant="jobs" />
     </main>
   );
 }

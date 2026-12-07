@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { getCategoryDetail, LAWS_CATEGORY_DATA } from "../data/lawsData";
 import LawCategoryInteractiveView from "./LawCategoryInteractiveView";
+import DynamicFaqSection from "../../components/DynamicFaqSection";
 
 interface PageProps {
   params: Promise<{
@@ -213,6 +214,14 @@ export default async function LawCategoryPage({ params }: PageProps) {
 
       {/* 2. INTERACTIVE CLIENT-SIDE COMPONENT */}
       <LawCategoryInteractiveView detail={detail} />
+
+      {/* 3. DYNAMIC PRACTICE-AREA FAQS (MANAGED FROM ADMIN) */}
+      <DynamicFaqSection
+        placement="LAW_CATEGORY"
+        targetSlug={detail.slug || slug}
+        topicTitle={detail.name}
+        variant="law-category"
+      />
     </main>
   );
 }

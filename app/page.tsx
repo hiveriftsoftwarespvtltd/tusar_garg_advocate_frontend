@@ -10,6 +10,7 @@ import HomeLegalRepository from "@/app/components/HomeLegalRepository";
 import HomeLegalKnowledge from "@/app/components/HomeLegalKnowledge";
 import HomeResourcesServicesJobs from "@/app/components/HomeResourcesServicesJobs";
 import HomeContactSection from "@/app/components/HomeContactSection";
+import DynamicFaqSection from "@/app/components/DynamicFaqSection";
 
 export const metadata: Metadata = {
   title: "Advocate Tushar Garg | Advocate-on-Record, Supreme Court of India",
@@ -87,6 +88,9 @@ export default function Home() {
 
       {/* 9. Legal Awareness Information (Prompt Section 13) */}
       <HomeContactSection />
+
+      {/* 10. Dynamic Frequently Asked Questions (Admin Managed) */}
+      <DynamicFaqSection placement="HOME" variant="home" />
     </main>
   );
 }

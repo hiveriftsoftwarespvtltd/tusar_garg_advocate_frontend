@@ -7,6 +7,7 @@ import { MapPin, Scale, ChevronRight, Globe, ExternalLink, Landmark, Building2, 
 import { initialDistrictCourtsData } from "../../../lib/data/districtCourtsData";
 import { allHighCourtsData, getStateProfileBySlug } from "../../../lib/data/courtsComprehensiveData";
 import StateCourtsClient from "./StateCourtsClient";
+import DynamicFaqSection from "../../components/DynamicFaqSection";
 
 type Props = {
   params: Promise<{ state: string }>
@@ -102,7 +103,7 @@ export default async function StateCourtsPage({ params }: Props) {
   );
 
   return (
-    <main className="min-h-screen bg-[#F8F7F3] font-sans pb-20">
+    <main className="min-h-screen bg-[#F8F7F3] font-sans">
       
       {/* 1. State Hero Section */}
       <section className="bg-[#101D35] text-white pt-24 pb-16 px-4 relative overflow-hidden border-b border-[#E7E4DC]/15">
@@ -220,7 +221,7 @@ export default async function StateCourtsPage({ params }: Props) {
       </section>
 
       {/* 4. Appellate Guidance Banner */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-6 mb-14">
         <div className="bg-[#101D35] border border-[#E7E4DC]/20 rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1.5 max-w-2xl">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#B69A63] flex items-center gap-1.5">
@@ -243,6 +244,14 @@ export default async function StateCourtsPage({ params }: Props) {
           </Link>
         </div>
       </section>
+
+      {/* 5. State-Specific & Shared Admin-Managed District Courts FAQs */}
+      <DynamicFaqSection
+        placement="COURT_PROFILE"
+        targetSlug={stateSlug}
+        variant="court-profile"
+        topicTitle={`${stateData.name} Courts`}
+      />
 
     </main>
   );

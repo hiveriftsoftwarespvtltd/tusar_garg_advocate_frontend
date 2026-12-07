@@ -69,6 +69,7 @@ const AVAILABLE_PERMISSIONS = [
     items: [
       { key: "contacts", label: "Contact Inquiries", desc: "View & triage client consultation inquiries" },
       { key: "testimonials", label: "Client Testimonials", desc: "Client reviews and feedback quotes" },
+      { key: "faqs", label: "Manage FAQs", desc: "Home & About Us page dynamic FAQs" },
       { key: "hero", label: "Manage Hero Section", desc: "Homepage banner text and credentials" },
       { key: "seo", label: "SEO & Meta Tags", desc: "Page titles, descriptions & canonical tags" },
     ]

@@ -3,6 +3,7 @@ import JudgmentsHero from "./components/JudgmentsHero";
 import ExploreByCourt from "./components/ExploreByCourt";
 import LatestJudgments from "./components/LatestJudgments";
 import BrowseBySubject from "./components/BrowseBySubject";
+import DynamicFaqSection from "../components/DynamicFaqSection";
 
 export const metadata: Metadata = {
   title: "Latest Supreme Court Judgments & High Court Precedents | Advocate Tushar Garg",
@@ -42,6 +43,9 @@ export default function JudgmentsPage() {
 
       {/* 4. Browse By Subject */}
       <BrowseBySubject />
+
+      {/* 5. Dynamic Judgments FAQs */}
+      <DynamicFaqSection placement="JUDGMENTS" variant="judgments" />
     </main>
   );
 }

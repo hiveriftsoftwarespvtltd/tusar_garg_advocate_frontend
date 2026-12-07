@@ -19,6 +19,7 @@ import {
   RotateCcw,
   Sparkles
 } from "lucide-react";
+import DynamicFaqSection from "../components/DynamicFaqSection";
 
 interface BareAct {
   id: string;
@@ -820,6 +821,9 @@ export default function BareActsPage() {
           </div>
         </div>
       </section>
+
+      {/* 5. Dynamic Bare Acts FAQs */}
+      <DynamicFaqSection placement="BARE_ACTS" variant="bare-acts" />
     </div>
   );
 }

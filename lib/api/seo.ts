@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { API_BASE_URL } from './config';
+import { getApiBaseUrl } from './config';
 
 export interface SeoRecord {
   _id?: string;
@@ -34,7 +34,7 @@ export async function getSeoByRoute(
 
   try {
     const res = await fetch(
-      `${API_BASE_URL}/seo/by-route?route=${encodeURIComponent(normalizedRoute)}`,
+      `${getApiBaseUrl()}/seo/by-route?route=${encodeURIComponent(normalizedRoute)}`,
       { next: { revalidate: 30 } }
     );
     

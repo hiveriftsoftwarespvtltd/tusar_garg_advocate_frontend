@@ -6,6 +6,7 @@ import LatestNotifications from "./components/LatestNotifications";
 import PreparationResources from "./components/PreparationResources";
 import ExamStages from "./components/ExamStages";
 import WhyUsePortal from "./components/WhyUsePortal";
+import DynamicFaqSection from "../components/DynamicFaqSection";
 import { GraduationCap, BookCopy } from "lucide-react";
 
 import { getSeoByRoute } from "@/lib/api/seo";
@@ -102,6 +103,8 @@ export default function JudiciaryPage() {
           </div>
         </div>
       </div>
+      {/* 9. Dynamic Judiciary FAQs */}
+      <DynamicFaqSection placement="JUDICIARY" variant="judiciary" />
     </main>
   );
 }

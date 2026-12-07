@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "./config";
+import { getApiBaseUrl } from "./config";
 
 export interface UploadResponse {
   success: boolean;
@@ -21,7 +21,7 @@ export async function uploadImageFile(file: File, folder: string = "tushar_advoc
     formData.append("folder", folder);
   }
 
-  const res = await fetch(`${API_BASE_URL}/upload/image`, {
+  const res = await fetch(`${getApiBaseUrl()}/upload/image`, {
     method: "POST",
     body: formData,
   });
@@ -40,7 +40,7 @@ export async function uploadImageFile(file: File, folder: string = "tushar_advoc
  * Returns the optimized secure CDN URL.
  */
 export async function uploadBase64Image(base64OrUrl: string, folder: string = "tushar_advocate"): Promise<string> {
-  const res = await fetch(`${API_BASE_URL}/upload/base64`, {
+  const res = await fetch(`${getApiBaseUrl()}/upload/base64`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

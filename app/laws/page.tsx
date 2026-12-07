@@ -4,6 +4,7 @@ import LawsCategoryGrid from "./components/LawsCategoryGrid";
 import PopularActs from "./components/PopularActs";
 import RecentNotifications from "./components/RecentNotifications";
 import InfoBanner from "./components/InfoBanner";
+import DynamicFaqSection from "../components/DynamicFaqSection";
 
 import { getSeoByRoute } from "@/lib/api/seo";
 
@@ -56,6 +57,9 @@ export default function LawsPage() {
 
       {/* 4. Bottom Info Banner */}
       <InfoBanner />
+
+      {/* 5. Dynamic Laws FAQs */}
+      <DynamicFaqSection placement="LAWS" variant="laws" />
     </main>
   );
 }

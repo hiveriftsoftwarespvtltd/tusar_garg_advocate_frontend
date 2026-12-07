@@ -8,6 +8,7 @@ import DistrictCourtsRegion from "./components/DistrictCourtsRegion";
 import TribunalsShowcaseSection from "./components/TribunalsShowcaseSection";
 import BrowseByCourtType from "./components/BrowseByCourtType";
 import CourtResources from "./components/CourtResources";
+import DynamicFaqSection from "../components/DynamicFaqSection";
 import { getPublishedStates } from "../../lib/api/states";
 import { fetchApi } from "../../lib/api/client";
 import { Building2, Landmark, Search, ShieldCheck, Scale, Gavel, Globe } from "lucide-react";
@@ -144,6 +145,9 @@ export default async function CourtsPage() {
         buttonText="Contact Chambers Desk"
         href="/contact"
       />
+
+      {/* 10. Dynamic Courts FAQs */}
+      <DynamicFaqSection placement="COURTS" variant="courts" />
 
     </main>
   );

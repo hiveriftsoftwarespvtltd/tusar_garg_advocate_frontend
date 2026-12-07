@@ -8,6 +8,7 @@ import ResourceTypeNav from "./components/ResourceTypeNav";
 import ResourceSection from "./components/ResourceSection";
 import ResourcesSidebar from "./components/ResourcesSidebar";
 import ResourcesBanner from "./components/ResourcesBanner";
+import DynamicFaqSection from "../components/DynamicFaqSection";
 import { fetchApi } from "../../lib/api/client";
 import { 
   X, 
@@ -307,6 +308,9 @@ function ResourcesContent() {
       </div>
       
       <ResourcesBanner />
+
+      {/* Dynamic Legal Resources FAQs */}
+      <DynamicFaqSection placement="RESOURCES" variant="resources" />
 
       {/* KNOWLEDGE READER MODAL POPUP */}
       {selectedItem && (

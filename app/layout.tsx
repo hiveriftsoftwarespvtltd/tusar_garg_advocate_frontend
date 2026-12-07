@@ -3,7 +3,6 @@ import "./globals.css";
 import ClientLayoutWrapper from "./components/ClientLayoutWrapper";
 import WebsiteIntegrations from "./components/WebsiteIntegrations";
 import { getWebsiteSettings } from "../lib/api/settings";
-import Script from "next/script";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://advocateonrecordtushargarg.com"),
@@ -98,7 +97,6 @@ export default async function RootLayout({
         {settings.googleSearchConsoleEnabled && settings.googleSearchConsoleCode && settings.googleSearchConsoleCode !== settings.googleSiteVerificationCode && (
           <meta name="google-site-verification" content={settings.googleSearchConsoleCode.trim()} />
         )}
-        <WebsiteIntegrations initialSettings={settings} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
@@ -154,64 +152,9 @@ export default async function RootLayout({
             })
           }}
         />
-        <Script
-          id="dom-cleaner"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                if (typeof window === 'undefined') return;
-                function cleanNode(node) {
-                  if (!node || node.nodeType !== 1) return;
-                  if (node.hasAttribute('bis_skin_checked')) node.removeAttribute('bis_skin_checked');
-                  if (node.hasAttribute('bis_register')) node.removeAttribute('bis_register');
-                  if (node.attributes) {
-                    for (var i = node.attributes.length - 1; i >= 0; i--) {
-                      var attr = node.attributes[i].name;
-                      if (attr.indexOf('bis_') === 0 || attr.indexOf('__processed_') === 0) {
-                        node.removeAttribute(attr);
-                      }
-                    }
-                  }
-                }
-                function cleanAll() {
-                  if (document.documentElement) {
-                    cleanNode(document.documentElement);
-                    var els = document.querySelectorAll('[bis_skin_checked], [bis_register]');
-                    for (var i = 0; i < els.length; i++) cleanNode(els[i]);
-                  }
-                }
-                cleanAll();
-                document.addEventListener('DOMContentLoaded', cleanAll);
-                window.addEventListener('load', cleanAll);
-                if (typeof MutationObserver !== 'undefined') {
-                  var observer = new MutationObserver(function(mutations) {
-                    for (var i = 0; i < mutations.length; i++) {
-                      var m = mutations[i];
-                      if (m.type === 'attributes') {
-                        cleanNode(m.target);
-                      } else if (m.type === 'childList') {
-                        for (var j = 0; j < m.addedNodes.length; j++) {
-                          var n = m.addedNodes[j];
-                          if (n.nodeType === 1) {
-                            cleanNode(n);
-                            if (n.querySelectorAll) {
-                              var els = n.querySelectorAll('*');
-                              for (var k = 0; k < els.length; k++) cleanNode(els[k]);
-                            }
-                          }
-                        }
-                      }
-                    }
-                  });
-                  observer.observe(document.documentElement, { attributes: true, childList: true, subtree: true, attributeFilter: ['bis_skin_checked', 'bis_register'] });
-                }
-              })();
-            `,
-          }}
-        />
       </head>
       <body className="min-h-screen bg-white antialiased flex flex-col overflow-x-hidden font-sans" suppressHydrationWarning>
+        <WebsiteIntegrations initialSettings={settings} />
         <ClientLayoutWrapper>
           {children}
         </ClientLayoutWrapper>

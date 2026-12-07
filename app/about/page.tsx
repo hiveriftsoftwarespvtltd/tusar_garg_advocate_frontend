@@ -3,6 +3,7 @@ import PageHero from "../components/PageHero";
 import ProfessionalProfile from "./components/ProfessionalProfile";
 import AboutDetailsList from "./components/AboutDetailsList";
 import AboutCTA from "./components/AboutCTA";
+import DynamicFaqSection from "../components/DynamicFaqSection";
 
 import { getSeoByRoute } from "../../lib/api/seo";
 
@@ -56,6 +57,9 @@ export default function AboutPage() {
 
       {/* 4. CTA */}
       <AboutCTA />
+
+      {/* 5. Dynamic Frequently Asked Questions (Admin Managed) */}
+      <DynamicFaqSection placement="ABOUT" variant="about" />
     </main>
   );
 }

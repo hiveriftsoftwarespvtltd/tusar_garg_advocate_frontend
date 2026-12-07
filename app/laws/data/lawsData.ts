@@ -1366,8 +1366,17 @@ export const LAWS_CATEGORY_DATA: Record<string, LawCategoryDetail> = {
 /**
  * Fallback generator for dynamically created backend categories
  */
+const CATEGORY_SLUG_ALIASES: Record<string, string> = {
+  "taxation-law": "tax-law",
+  "environmental-law": "environment-law",
+  "insolvency-and-bankruptcy": "insolvency-bankruptcy",
+  "labour-and-service-law": "labour-law",
+  "civil-litigation": "civil-law",
+};
+
 export function getCategoryDetail(slug: string, backendCat?: any): LawCategoryDetail {
-  const normalizedSlug = slug.toLowerCase().replace("-and-", "-").trim();
+  const rawNormalized = slug.toLowerCase().replace("-and-", "-").trim();
+  const normalizedSlug = CATEGORY_SLUG_ALIASES[slug.toLowerCase().trim()] || CATEGORY_SLUG_ALIASES[rawNormalized] || rawNormalized;
 
   let baseDetail = LAWS_CATEGORY_DATA[normalizedSlug];
 

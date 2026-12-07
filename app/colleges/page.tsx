@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CollegesHero from "./components/CollegesHero";
 import CollegesClientView from "./CollegesClientView";
 import BottomBanner from "./components/BottomBanner";
+import DynamicFaqSection from "../components/DynamicFaqSection";
 
 export const metadata: Metadata = {
   title: "All Law Colleges & Legal Education in India | NLUs, Courses & Admissions",
@@ -43,6 +44,9 @@ export default function CollegesPage() {
 
       {/* 3. Bottom Banner */}
       <BottomBanner />
+
+      {/* 4. Dynamic Law Colleges FAQs */}
+      <DynamicFaqSection placement="COLLEGES" variant="colleges" />
     </main>
   );
 }

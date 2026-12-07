@@ -22,6 +22,7 @@ import {
   Info
 } from "lucide-react";
 import { legalDraftsData, LegalDraftItem } from "../data/resourcesDetailData";
+import DynamicFaqSection from "../../components/DynamicFaqSection";
 
 export default function LegalDraftsClientView() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -354,6 +355,9 @@ export default function LegalDraftsClientView() {
           </div>
         </div>
       </main>
+
+      {/* 5B. Dynamic Legal Drafts FAQs */}
+      <DynamicFaqSection placement="LEGAL_DRAFTS" variant="legal-drafts" />
 
       {/* 6. FULL TEMPLATE MODAL */}
       {activeDraft && (
